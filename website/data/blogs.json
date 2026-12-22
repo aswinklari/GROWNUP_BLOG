@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "on-grid-hybrid-solar-guide-kerala",
+    "title": "On-Grid vs. Hybrid Solar: Which One Fits Your Home in Kerala?",
+    "category": "Solar",
+    "date": "2026-12-15",
+    "image": "images/blog/solar-guide.jpg",
+    "excerpt": "A practical comparison of on-grid and hybrid Luminous solar systems based on power cuts, electricity bills, and battery backup needs.",
+    "content": [
+      {
+        "type": "p",
+        "text": "Choosing the right solar system starts with one simple question: do you mainly want to lower your KSEB electricity bill, or do you also need backup power when the grid goes down?"
+      },
+      {
+        "type": "h2",
+        "text": "On-Grid Solar Systems"
+      },
+      {
+        "type": "p",
+        "text": "On-grid systems connect directly to the utility grid using a net meter. They are usually the most cost-effective choice for homes and shops that have reliable grid power and want maximum bill savings. During a power outage, however, standard on-grid inverters shut down for safety."
+      },
+      {
+        "type": "h2",
+        "text": "Hybrid Solar Systems"
+      },
+      {
+        "type": "p",
+        "text": "Hybrid solar inverters combine solar panels, grid connectivity, and battery storage. You save on electricity bills during the day and keep essential lights, fans, and Wi-Fi running during evening or monsoon power cuts."
+      },
+      {
+        "type": "h2",
+        "text": "What Else Goes Into a Full Solar Installation?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Matched solar panels and inverter (solar, micro, or hybrid)",
+          "ACDB and DCDB protection boxes",
+          "Strong GI or GP pipe mounting structures",
+          "Proper net meter and energy meter",
+          "Professional installation and after-sales support"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-choose-inverter-and-battery",
+    "title": "How to Choose the Right Inverter & Battery for Your Home or Shop",
+    "category": "Inverters & Batteries",
+    "date": "2026-12-10",
+    "image": "images/blog/inverter-guide.jpg",
+    "excerpt": "Avoid undersizing your backup system. Learn how to match inverter VA capacity and tubular battery Ah to your daily essentials.",
+    "content": [
+      {
+        "type": "p",
+        "text": "Before buying an inverter and battery, list the exact appliances you want running during a power cut — typically lights, ceiling fans, a Wi-Fi router, TV, or billing machine."
+      },
+      {
+        "type": "h2",
+        "text": "1. Pure Sine Wave vs. Square Wave"
+      },
+      {
+        "type": "p",
+        "text": "For modern homes and shops running fans, LED lights, computers, or billing machines, a pure sine wave inverter is strongly recommended. It runs quieter and protects sensitive electronics."
+      },
+      {
+        "type": "h2",
+        "text": "2. Matching Battery Capacity (Ah)"
+      },
+      {
+        "type": "p",
+        "text": "The inverter rating (VA) determines how many appliances you can run at once. The battery capacity (Ah) determines how many hours they will run. Tubular batteries are built for longer backup life and regular deep-discharge cycles."
+      },
+      {
+        "type": "p",
+        "text": "Not sure what size you need? Send your appliance list to Grown Up Systems on WhatsApp for a quick recommendation."
+      }
+    ]
+  },
+  {
+    "slug": "choosing-the-right-printer-for-home-or-office",
+    "title": "HP, Brother, or Canon: Choosing the Right Printer for Your Home or Office",
+    "category": "IT & Printers",
+    "date": "2026-12-05",
+    "image": "images/blog/printer-guide.jpg",
+    "excerpt": "Ink tank vs. laser printers, running costs, and how to pick a reliable printer stocked right here in Kottakkal.",
+    "content": [
+      {
+        "type": "p",
+        "text": "The best printer depends on how often you print and whether you need colour output or fast black-and-white documents."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ink Tank Printers: Ideal for homes, students, and small offices that print regularly and want very low cost per page with easy ink bottle refills.",
+          "Laser Printers: Best for shops and offices printing high volumes of crisp black-and-white bills, invoices, and documents.",
+          "Consumables Availability: Always check that genuine ink bottles and toner cartridges are easily available locally."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "At Grown Up IT in Kottakkal, we stock HP, Brother, and Canon printers along with genuine ink and cartridges — plus billing machines, RAM, keyboards, and mice."
+      }
+    ]
+  }
+]
