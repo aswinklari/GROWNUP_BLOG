@@ -550,3 +550,23 @@
     align-items: flex-start;
   }
 }
+/* Emergency visibility & contrast overrides */
+.hero-section,
+.hero-section h1,
+.hero-section p,
+.page-hero,
+.page-hero h1,
+.page-hero p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+main,
+main section,
+.section,
+.hero-section,
+.page-hero {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
