@@ -1,405 +1,89 @@
-/* ==========================================================================
-   GROWN UP SYSTEMS — main.js
-   Core site behavior: mobile nav toggle, footer year, homepage
-   category/product/brand rendering from division data,
-   and testimonials from data/testimonials.json.
-   ========================================================================== */
+/**
+ * Grown Up Systems — Main Site Script
+ * Lightweight navigation, active-link, and UI helpers (no e-commerce code)
+ */
 
-const DIVISION_DATA_FILES = {
-  systems: 'data/systems.json',
-  energy: 'data/energy.json'
-};
+(function () {
+  'use strict';
 
-const TESTIMONIALS_DATA_FILE = 'data/testimonials.json';
-
-document.addEventListener('partialsLoaded', () => {
-
-  setFooterYear();
-
-  setupMobileNav();
-
-  updateCartCount();
-
-  loadHomepageData();
-
-});
-/* ---------- Footer year ---------- */
-function setFooterYear() {
-  const yearEl = document.getElementById('currentYear');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-}
-
-/* ---------- Mobile nav toggle ---------- */
-function setupMobileNav() {
-  const toggle = document.getElementById('navToggle');
-  const nav = document.getElementById('mainNav');
-  if (!toggle || !nav) return;
-
-  toggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-  });
-}
-
-/* ---------- Load and render homepage data ---------- */
-async function loadHomepageData() {
-  const categoryGrid = document.getElementById('categoryGrid');
-  const featuredGrid = document.getElementById('featuredProductGrid');
-  const brandStrip = document.getElementById('brandStrip');
-  const testimonialsGrid = document.getElementById('testimonialsGrid');
-
-  // Only fetch if at least one target container exists on this page
-  if (!categoryGrid && !featuredGrid && !brandStrip && !testimonialsGrid) {
-    return;
-  }
-
-  const division = document.body.getAttribute('data-division') || 'systems';
-  const dataFile = DIVISION_DATA_FILES[division];
-
-  if (!dataFile) {
-    console.error(
-      `main.js: Unknown data-division="${division}". No matching data file configured.`
-    );
-    return;
-  }
-
-  try {
-    /* ---------- Load division data ---------- */
-    const response = await fetch(dataFile);
-
-    if (!response.ok) {
-      throw new Error(`Failed to load ${dataFile}`);
-    }
-
-    const data = await response.json();
-
-    if (categoryGrid) {
-      renderCategories(categoryGrid, data.categories || []);
-    }
-
-    if (featuredGrid) {
-      renderFeaturedProducts(featuredGrid, data.products || []);
-    }
-
-    if (brandStrip) {
-      renderBrands(brandStrip, data.brands || []);
-    }
-
-    /* ---------- Load testimonials separately ---------- */
-    if (testimonialsGrid) {
-      const testimonialResponse =
-        await fetch(TESTIMONIALS_DATA_FILE);
-
-      if (!testimonialResponse.ok) {
-        throw new Error(
-          `Failed to load ${TESTIMONIALS_DATA_FILE}`
-        );
+  function highlightActiveNavLink() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href === path || (path === '' && href === 'index.html')) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.classList.remove('active');
+        link.removeAttribute('aria-current');
       }
-
-      const testimonials =
-        await testimonialResponse.json();
-
-      renderTestimonials(
-        testimonialsGrid,
-        testimonials
-      );
-    }
-
-  } catch (err) {
-    console.error(
-      'Error loading homepage data:',
-      err
-    );
-
-    if (categoryGrid) {
-      categoryGrid.innerHTML =
-        '<p class="placeholder-note">Unable to load categories right now.</p>';
-    }
-
-    if (featuredGrid) {
-      featuredGrid.innerHTML =
-        '<p class="placeholder-note">Unable to load products right now.</p>';
-    }
-
-    if (brandStrip) {
-      brandStrip.innerHTML =
-        '<p class="placeholder-note">Unable to load brands right now.</p>';
-    }
-
-    if (testimonialsGrid) {
-      testimonialsGrid.innerHTML =
-        '<p class="placeholder-note">Unable to load testimonials right now.</p>';
-    }
-  }
-}
-function renderCategories(container, categories) {
-  if (!categories.length) {
-    container.innerHTML = '<p class="placeholder-note">No categories available yet.</p>';
-    return;
-  }
-  container.innerHTML = categories.map(cat => `
-    <a class="category-card" href="products.html?category=${encodeURIComponent(cat.slug)}">
-      <img src="${escapeAttr(cat.image)}" alt="${escapeAttr(cat.name)}" loading="lazy">
-      <div class="category-card__label">${escapeHtml(cat.name)}</div>
-    </a>
-  `).join('');
-}
-
-function renderFeaturedProducts(container, products) {
-  const featured = products.filter(p => p.featured);
-  if (!featured.length) {
-    container.innerHTML = '<p class="placeholder-note">No featured products available yet.</p>';
-    return;
-  }
-  container.innerHTML = featured.map(p => productCardHTML(p)).join('');
-  setupAddToCart(container);
-}
-
-function productCardHTML(p) {
-  const hasPrice = hasProductPrice(p.price);
-  const hasDiscount = p.mrp && hasPrice && p.mrp > p.price;
-  const discountPercent = hasDiscount ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : null;
-
-  return `
-    <div class="product-card">
-      <a href="product.html?slug=${encodeURIComponent(p.slug)}" class="product-card__image-wrap">
-        <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" loading="lazy">
-      </a>
-      <div class="product-card__body">
-        <a href="product.html?slug=${encodeURIComponent(p.slug)}" class="product-card__name">${escapeHtml(p.name)}</a>
-        <div class="product-card__price-row">
-          ${hasPrice ? `<span class="product-card__price">&#8377;${formatPrice(p.price)}</span>` : '<span class="product-card__price">Price on request</span>'}
-          ${hasDiscount ? `<span class="product-card__mrp">&#8377;${formatPrice(p.mrp)}</span>` : ''}
-          ${hasDiscount ? `<span class="product-card__discount">(${discountPercent}% OFF)</span>` : ''}
-        </div>
-        ${hasPrice ? `
-          <button type="button" class="product-card__add" data-product-id="${escapeAttr(p.id)}">
-            Add to Cart
-          </button>
-        ` : `
-          <a href="contact.html?topic=product-pricing&amp;product=${encodeURIComponent(p.slug)}" class="btn btn--secondary product-card__enquire">
-            Enquire for Price
-          </a>
-        `}
-      </div>
-    </div>
-  `;
-}
-function renderBrands(container, brands) {
-  if (!brands.length) {
-    container.innerHTML =
-      '<p class="placeholder-note">No brands available yet.</p>';
-    return;
-  }
-
-  container.innerHTML = brands.map(brand => `
-    <a
-      class="brand-card"
-      href="products.html?brand=${encodeURIComponent(brand.slug)}">
-
-      <img
-        src="${escapeAttr(brand.logo)}"
-        alt="${escapeAttr(brand.name)}"
-        loading="lazy">
-
-      <span>${escapeHtml(brand.name)}</span>
-
-    </a>
-  `).join('');
-}
-function renderTestimonials(container, testimonials) {
-  if (!testimonials.length) {
-    container.innerHTML =
-      '<p class="placeholder-note">No testimonials available yet.</p>';
-    return;
-  }
-
-  container.innerHTML = testimonials.map(t => {
-  const rating = Math.round(
-  Math.min(
-    5,
-    Math.max(0, Number(t.rating) || 0)
-  )
-);
-
-    const stars =
-      '★'.repeat(rating) +
-      '☆'.repeat(5 - rating);
-
-    return `
-      <article class="testimonial-card">
-
-        <div
-          class="testimonial-card__rating"
-          aria-label="${rating} out of 5 stars">
-          ${stars}
-        </div>
-
-        <p class="testimonial-card__quote">
-          &ldquo;${escapeHtml(t.text)}&rdquo;
-        </p>
-
-        <p class="testimonial-card__author">
-          ${escapeHtml(t.name)}
-        </p>
-
-        ${t.company ? `
-          <p class="testimonial-card__company">
-            ${escapeHtml(t.company)}
-          </p>
-        ` : ''}
-
-      </article>
-    `;
-  }).join('');
-}
-
-/* ---------- Utilities ---------- */
-function formatPrice(value) {
-  if (typeof value !== 'number') return value;
-  return value.toLocaleString('en-IN');
-}
-
-function hasProductPrice(value) {
-  return typeof value === 'number' && Number.isFinite(value) && value > 0;
-}
-
-function escapeHtml(str) {
-  if (str == null) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function escapeAttr(str) {
-  return escapeHtml(str).replace(/"/g, '&quot;');
-}
-
-function getCart() {
-  try {
-    const cart = JSON.parse(localStorage.getItem('grownUpCart') || '[]');
-
-    if (!Array.isArray(cart)) return [];
-
-    return cart
-      .filter(item => item && item.id != null)
-      .map(item => ({
-        id: String(item.id),
-        quantity: Math.max(1, Number.parseInt(item.quantity, 10) || 1)
-      }));
-  } catch (error) {
-    console.warn('Unable to read the saved cart. Starting with an empty cart.', error);
-    return [];
-  }
-}
-
-
-function saveCart(cart) {
-
-  localStorage.setItem(
-    'grownUpCart',
-    JSON.stringify(cart)
-  );
-
-
-  updateCartCount();
-
-}
-
-
-
-function addToCart(productId) {
-  const id = String(productId);
-  const cart = getCart();
-  const existing = cart.find(item => item.id === id);
-
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({ id, quantity: 1 });
-  }
-
-  saveCart(cart);
-  alert('Product added to cart');
-}
-
-
-function setCartItemQuantity(productId, quantity) {
-  const id = String(productId);
-  const cart = getCart();
-  const itemIndex = cart.findIndex(item => item.id === id);
-
-  if (itemIndex === -1) return;
-
-  const nextQuantity = Number.parseInt(quantity, 10) || 0;
-
-  if (nextQuantity <= 0) {
-    cart.splice(itemIndex, 1);
-  } else {
-    cart[itemIndex].quantity = nextQuantity;
-  }
-
-  saveCart(cart);
-}
-
-
-function removeFromCart(productId) {
-  const id = String(productId);
-  saveCart(getCart().filter(item => item.id !== id));
-}
-
-
-
-function setupAddToCart(scope = document) {
-  const buttons = scope.querySelectorAll('.product-card__add');
-
-  buttons.forEach(button => {
-    if (button.dataset.cartBound === 'true') return;
-
-    button.dataset.cartBound = 'true';
-    button.addEventListener('click', () => {
-      addToCart(button.dataset.productId);
     });
+  }
+
+  function initMobileNav() {
+    const toggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('main-nav');
+    if (!toggle || !nav || toggle.dataset.bound === 'true') return;
+
+    toggle.dataset.bound = 'true';
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.classList.toggle('nav-open', isOpen);
+    });
+
+    // Close menu when a link is tapped on mobile
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('nav-open');
+      });
+    });
+  }
+
+  function initStickyHeader() {
+    const header = document.getElementById('site-header');
+    if (!header || header.dataset.bound === 'true') return;
+
+    header.dataset.bound = 'true';
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 24);
+    }, { passive: true });
+  }
+
+  function setFooterYear() {
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+  }
+
+  function initUI() {
+    highlightActiveNavLink();
+    initMobileNav();
+    initStickyHeader();
+    setFooterYear();
+  }
+
+  // Run immediately if DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUI);
+  } else {
+    initUI();
+  }
+
+  // Re-run after partials (header/footer) are dynamically injected by includes.js
+  document.addEventListener('partialsLoaded', initUI);
+
+  // Fallback observer in case includes.js does not dispatch 'partialsLoaded'
+  const observer = new MutationObserver(() => {
+    if (document.getElementById('nav-toggle') || document.getElementById('current-year')) {
+      initUI();
+    }
   });
-}
-
-
-
-function updateCartCount() {
-
-  const badge =
-    document.getElementById(
-      'cartCount'
-    );
-
-
-  if (!badge) return;
-
-
-  const cart =
-    getCart();
-
-
-  const total =
-    cart.reduce(
-
-      (sum, item) =>
-
-        sum + item.quantity,
-
-      0
-
-    );
-
-
-  badge.textContent =
-    total;
-
-
-  badge.hidden =
-    total === 0;
-
-}
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
