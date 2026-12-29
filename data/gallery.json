@@ -1,0 +1,93 @@
+[
+  {
+    "image": "images/gallery/rooftop-solar-array.jpg",
+    "title": "Rooftop Solar Panel Installation",
+    "category": "Solar",
+    "caption": "Completed rooftop solar array installed by Grown Up Energy in Malappuram.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/installed-home-solar.jpg",
+    "title": "Modern Kerala Home with Solar",
+    "category": "Solar",
+    "caption": "Residential solar plant seamlessly integrated above a contemporary home in Kerala.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/warehouse-luminous-bajaj.jpg",
+    "title": "Luminous & Bajaj Warehouse Stock",
+    "category": "Warehouse",
+    "caption": "Ready stock of solar panels, Luminous Optimus inverters, Inverlast batteries, and Bajaj appliances.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/dispatch-truck-kl55.jpg",
+    "title": "KL 55 Battery & Inverter Dispatch",
+    "category": "Warehouse",
+    "caption": "Dealer and project orders loaded and ready for delivery across Malappuram and Kerala.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/warehouse-aisle-stock.jpg",
+    "title": "Bulk Inventory for Dealers & Projects",
+    "category": "Warehouse",
+    "caption": "Stacked Luminous power backup systems and Bajaj electrical stock under one roof.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/solar-panels.jpg",
+    "title": "Solar Panel Stockpile",
+    "category": "Solar",
+    "caption": "Genuine solar panels stored safely for retail projects and dealer supply.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/luminous-products.jpg",
+    "title": "Luminous Inverters Showroom Display",
+    "category": "Power",
+    "caption": "Home inverters, solar UPS systems, and stabilizers ready for walk-in inspection.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/luminous-stock.jpg",
+    "title": "Luminous Inverter Inventory",
+    "category": "Power",
+    "caption": "Floor-to-ceiling Luminous stock supporting fast dealer fulfillment and local installation.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/office-heritage-sign.jpg",
+    "title": "Grow Together — Since 1998",
+    "category": "Store",
+    "caption": "Inside the Grown Up Systems office in Smart Trade City, Kottakkal.",
+    "link": "about.html"
+  },
+  {
+    "image": "images/gallery/storefront.jpg",
+    "title": "Grown Up Systems Kottakkal Storefront",
+    "category": "Store",
+    "caption": "Visit us behind the Bus Stand on Parappur Bypass Road, Kottakkal.",
+    "link": "contact.html"
+  },
+  {
+    "image": "images/gallery/bajaj-products.jpg",
+    "title": "Bajaj Electricals Showroom Display",
+    "category": "Electricals",
+    "caption": "Mixer grinders, fans, iron boxes, kettles, and LED lighting at our authorised Bajaj showroom.",
+    "link": "electricals.html"
+  },
+  {
+    "image": "images/gallery/store-printers.jpg",
+    "title": "Printers & Genuine Ink Shelves",
+    "category": "IT",
+    "caption": "In-store printers, ink bottles, and cartridges stocked in Kottakkal.",
+    "link": "it.html"
+  },
+  {
+    "image": "images/gallery/store-accessories.jpg",
+    "title": "POS, Billing & IT Accessories",
+    "category": "IT",
+    "caption": "Billing machines, thermal rolls, keyboards, mice, RAM, and daily office essentials.",
+    "link": "it.html"
+  }
+]
