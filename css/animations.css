@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Grown Up Systems — Restrained Scroll & Micro-Animations
+   Progressive enhancement: elements are visible by default and only animate
+   when JS adds `.js-reveal-ready` to <html>.
+   ========================================================================== */
+
+.js-reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.js-reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle stagger inside grids */
+.js-reveal-ready .cards-grid > .reveal:nth-child(2) { transition-delay: 0.06s; }
+.js-reveal-ready .cards-grid > .reveal:nth-child(3) { transition-delay: 0.12s; }
+.js-reveal-ready .cards-grid > .reveal:nth-child(4) { transition-delay: 0.18s; }
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

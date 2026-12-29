@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Grown Up Systems — Solar Installations, Showroom &amp; Warehouse</title>
+  <meta name="description" content="Real photos of rooftop solar installations, Luminous inverter &amp; battery warehouse stock, dispatch truck, Bajaj showroom, and Grown Up IT store in Kottakkal, Malappuram.">
+  <meta property="og:title" content="Gallery | Grown Up Systems">
+  <meta property="og:image" content="images/gallery/rooftop-solar-array.jpg">
+  <link rel="icon" type="image/png" href="images/logo/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="hero-badge"><i class="fas fa-images"></i> Authentic Photos</span>
+        <h1>Projects, Stock &amp; Showroom Gallery</h1>
+        <p class="hero-lead">
+          A real look at our completed solar installations, Kottakkal warehouse inventory, dispatch bay, Bajaj showroom, and IT store.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-toolbar">
+          <div class="filter-bar" id="galleryFilters" role="group" aria-label="Filter gallery photos">
+            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          </div>
+          <a href="https://wa.me/919846302700?text=Hello%20Grown%20Up%20Systems%2C%20I%20saw%20your%20gallery%20and%20would%20like%20to%20enquire."
+             target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            <i class="fab fa-whatsapp"></i> Ask About a Project
+          </a>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <p class="placeholder-note">Loading gallery photos...</p>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="gallery-lightbox" id="galleryLightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+          <button type="button" class="gallery-lightbox__close" id="galleryLightboxClose" aria-label="Close photo">&times;</button>
+          <button type="button" class="gallery-lightbox__prev" id="galleryLightboxPrev" aria-label="Previous photo">&#10094;</button>
+          <div class="gallery-lightbox__content">
+            <img id="galleryLightboxImage" src="" alt="">
+            <div class="gallery-lightbox__meta">
+              <div>
+                <span class="gallery-lightbox__counter" id="galleryLightboxCounter">1 / 13</span>
+                <p id="galleryLightboxCaption" class="mb-0"></p>
+              </div>
+              <a id="galleryLightboxLink" href="energy.html" class="btn btn-outline-light btn-sm">Explore Division →</a>
+            </div>
+          </div>
+          <button type="button" class="gallery-lightbox__next" id="galleryLightboxNext" aria-label="Next photo">&#10095;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/includes.js"></script>
+  <script src="js/image-fallback.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
