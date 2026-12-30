@@ -709,6 +709,60 @@
     }
   }
 
+  /* ---------- Kerala Solar Guide TOC Scroll-Spy & Survey Form ---------- */
+  function initGuideTocAndSurvey() {
+    const tocLinks = Array.from(document.querySelectorAll('#guide-toc-list .toc-link'));
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      const targetMap = new Map();
+      tocLinks.forEach((link) => {
+        const id = (link.getAttribute('href') || '').replace('#', '');
+        const target = id ? document.getElementById(id) : null;
+        if (target) targetMap.set(target, link);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const activeLink = targetMap.get(entry.target);
+            if (!activeLink) return;
+            tocLinks.forEach((l) => l.classList.toggle('is-active', l === activeLink));
+          });
+        },
+        { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 }
+      );
+
+      targetMap.forEach((_, target) => observer.observe(target));
+    }
+
+    const form = document.getElementById('guide-survey-form');
+    if (form && form.dataset.bound !== 'true') {
+      form.dataset.bound = 'true';
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('survey-name')?.value || '').trim();
+        const phone = (document.getElementById('survey-phone')?.value || '').trim();
+        const location = (document.getElementById('survey-location')?.value || '').trim();
+        const bill = document.getElementById('survey-bill')?.value || '';
+
+        const isDealer = bill.toLowerCase().includes('dealer');
+        const targetNum = isDealer ? '919605567200' : '919846302700';
+        const msg = [
+          `Hello Grown Up Systems, I would like a free solar site survey / quote.`,
+          name ? `Name: ${name}` : null,
+          phone ? `Phone: ${phone}` : null,
+          location ? `Location: ${location}` : null,
+          bill ? `Monthly Bill / Type: ${bill}` : null
+        ].filter(Boolean).join('\n');
+
+        window.open(`https://wa.me/${targetNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        if (window.GrownUpToast) {
+          window.GrownUpToast('Opening WhatsApp with your solar survey request…');
+        }
+      });
+    }
+  }
+
   function initHeaderFooterUI() {
     highlightActiveNavLink();
     initMobileNav();
@@ -724,6 +778,7 @@
     initFeatureAccordion();
     initAchievementsTabs();
     loadAchieveSolarGallery();
+    initGuideTocAndSurvey();
     loadHomeGuides();
     loadHomeGallery();
     loadTestimonials();

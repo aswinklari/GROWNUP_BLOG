@@ -2,7 +2,7 @@
    Grown Up Systems — Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
   .brand-meta {
     display: none;
   }
@@ -12,11 +12,11 @@
   }
 
   .nav-list {
-    gap: 0.72rem;
+    gap: 0.65rem;
   }
 
   .nav-link {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
 }
 
@@ -27,8 +27,24 @@
 
   .process-grid,
   .kpi-grid,
-  .rings-grid {
+  .rings-grid,
+  .system-compare-grid,
+  .plants-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-kpi-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .guide-layout,
+  .financing-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-sidebar {
+    position: static;
+    order: -1;
   }
 
   .portal-stages-grid {
@@ -54,7 +70,8 @@
   .timeline,
   .gallery-grid,
   .accreditation-grid,
-  .subsidy-grid {
+  .subsidy-grid,
+  .banks-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -142,8 +159,14 @@
   .accreditation-grid,
   .subsidy-grid,
   .process-grid,
-  .portal-stages-grid {
+  .portal-stages-grid,
+  .system-compare-grid,
+  .plants-grid {
     grid-template-columns: 1fr;
+  }
+
+  .guide-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .funnel-row {
@@ -218,7 +241,9 @@
   .contact-dept-tabs,
   .kpi-grid,
   .rings-grid,
-  .zero-reject-stats {
+  .zero-reject-stats,
+  .banks-grid,
+  .guide-kpi-row {
     grid-template-columns: 1fr;
   }
 

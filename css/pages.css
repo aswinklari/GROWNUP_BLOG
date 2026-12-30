@@ -109,13 +109,13 @@
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .nav-list {
   display: flex;
   list-style: none;
-  gap: 0.92rem;
+  gap: 0.78rem;
   align-items: center;
 }
 
@@ -123,7 +123,7 @@
   position: relative;
   color: var(--color-slate-700);
   font-weight: 600;
-  font-size: 0.89rem;
+  font-size: 0.85rem;
   padding-block: 0.4rem;
   white-space: nowrap;
 }
@@ -2395,4 +2395,488 @@
 .mission-quote-card h3 {
   font-size: clamp(1.35rem, 2.4vw, 1.8rem);
 }
+
+/* ==========================================================================
+   Best Solar Company Kerala — Editorial SEO Guide, Sticky TOC, Diagrams & Banks
+   ========================================================================== */
+.guide-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.guide-kpi-tile {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-kpi-tile strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
+  color: var(--color-navy-950);
+  line-height: 1.1;
+}
+
+.guide-kpi-tile span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-slate-600);
+  margin-top: 0.25rem;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: clamp(2rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.guide-article {
+  min-width: 0;
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: var(--color-slate-700);
+}
+
+.guide-article section {
+  scroll-margin-top: 110px;
+  margin-bottom: 3rem;
+}
+
+.guide-article h2 {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-slate-200);
+}
+
+.guide-article h3 {
+  font-size: 1.18rem;
+  margin: 1.5rem 0 0.55rem;
+}
+
+.guide-article ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.9rem 0 1.25rem;
+}
+
+.guide-article ul li {
+  position: relative;
+  padding-left: 1.55rem;
+}
+
+.guide-article ul li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 0.22rem;
+  font-size: 0.82rem;
+  color: var(--color-energy-700);
+}
+
+.guide-malayalam-box {
+  background: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  border-left: 4px solid var(--color-energy-700);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  font-family: 'Noto Sans Malayalam', var(--font-body);
+  line-height: 1.85;
+}
+
+.guide-keyword-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.guide-keyword-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-slate-700);
+}
+
+/* Sticky Right Sidebar: Contents TOC + Site Survey Form */
+.guide-sidebar {
+  position: sticky;
+  top: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.toc-card,
+.survey-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-left: 2px solid var(--color-slate-200);
+}
+
+.toc-link {
+  display: block;
+  padding: 0.42rem 0.25rem 0.42rem 0.9rem;
+  margin-left: -2px;
+  border-left: 2px solid transparent;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-slate-600);
+  line-height: 1.35;
+  transition: color 0.18s ease, border-color 0.18s ease, font-weight 0.18s ease;
+}
+
+.toc-link:hover {
+  color: var(--color-navy-950);
+}
+
+.toc-link.is-active {
+  color: var(--color-energy-700);
+  border-left-color: var(--color-energy-700);
+  font-weight: 700;
+}
+
+.survey-card {
+  background: var(--color-slate-50);
+}
+
+.survey-card h3 {
+  font-size: 1.08rem;
+  margin: 0 0 0.35rem;
+}
+
+.survey-card p {
+  font-size: 0.84rem;
+  color: var(--color-slate-600);
+  margin: 0 0 0.95rem;
+}
+
+/* 3-Column Visual Solar System Comparison Cards (On-grid / Off-grid / Hybrid) */
+.system-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.system-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+
+.system-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.system-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.system-card-head h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.25rem;
+}
+
+.system-card-head p {
+  font-size: 0.85rem;
+  color: var(--color-slate-500);
+  margin: 0;
+}
+
+.system-card-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--color-energy-50);
+  color: var(--color-energy-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.system-card-badge.is-gold {
+  background: var(--color-orange-100);
+  color: var(--color-gold-ink);
+}
+
+.system-diagram-box {
+  background: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem;
+}
+
+.system-diagram-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-slate-600);
+}
+
+.daytime-pill {
+  background: var(--color-orange-100);
+  color: var(--color-gold-ink);
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.system-diagram-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.system-diagram-legend {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 0.45rem;
+  font-size: 0.7rem;
+  color: var(--color-slate-600);
+  font-weight: 600;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 0.25rem;
+}
+
+.system-specs-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-slate-200);
+  font-size: 0.82rem;
+}
+
+.system-specs-row span {
+  display: block;
+  color: var(--color-slate-500);
+  font-size: 0.74rem;
+}
+
+.system-specs-row strong {
+  color: var(--color-navy-950);
+  font-family: var(--font-heading);
+}
+
+.system-footnote {
+  font-size: 0.78rem;
+  color: var(--color-slate-500);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-slate-100);
+  margin: auto 0 0;
+}
+
+/* Solar Financing Banks Grid (inspired by image_3.png) */
+.financing-shell {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.banks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bank-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  min-height: 112px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bank-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-navy-950);
+  box-shadow: var(--shadow-md);
+}
+
+.bank-mark {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bank-card small {
+  font-size: 0.75rem;
+  color: var(--color-slate-500);
+  font-weight: 500;
+}
+
+/* Real Installed Plants Showcase Grid */
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.plant-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+
+.plant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.plant-card-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-slate-100);
+}
+
+.plant-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.plant-card:hover .plant-card-media img {
+  transform: scale(1.05);
+}
+
+.plant-card-body {
+  padding: 1.05rem 1.15rem;
+}
+
+.plant-card-body h4 {
+  font-size: 1rem;
+  margin: 0.35rem 0 0.2rem;
+}
+
+.plant-card-body p {
+  font-size: 0.84rem;
+  color: var(--color-slate-600);
+  margin: 0;
+}
+
+/* FAQ Accordion on SEO Guide */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.faq-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 1rem 1.2rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--color-navy-950);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  color: var(--color-energy-700);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-item p {
+  padding: 0 1.2rem 1.05rem;
+  font-size: 0.93rem;
+  color: var(--color-slate-600);
+  margin: 0;
+}
+
 
