@@ -12,10 +12,10 @@
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, var(--color-orange-500) 0%, #fbbf24 45%, var(--color-energy-500) 100%);
+  background: linear-gradient(90deg, var(--color-navy-950) 0%, var(--color-energy-700) 55%, var(--color-orange-500) 100%);
   z-index: 1250;
   pointer-events: none;
-  box-shadow: 0 0 8px rgba(249, 115, 22, 0.45);
+  box-shadow: 0 0 8px rgba(0, 107, 104, 0.28);
   transition: width 0.08s linear;
 }
 
@@ -111,15 +111,15 @@
   animation: heroRise 0.65s var(--ease-out) both;
 }
 
-/* Ambient Hero Light Orbs (Brand Solar Orange + Energy Sky Blue) */
+/* Subtle Ambient Hero Auras (Warm Sand + Soft Emerald Teal on Crisp White) */
 @keyframes floatOrb {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(18px, -22px, 0) scale(1.06); }
+  50% { transform: translate3d(18px, -20px, 0) scale(1.06); }
 }
 
 @keyframes floatOrbReverse {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-20px, 16px, 0) scale(1.08); }
+  50% { transform: translate3d(-18px, 14px, 0) scale(1.08); }
 }
 
 .hero-section,
@@ -132,14 +132,14 @@
 .page-hero-energy::before {
   content: '';
   position: absolute;
-  top: -120px;
-  right: -80px;
-  width: 440px;
-  height: 440px;
+  top: -140px;
+  right: -90px;
+  width: 460px;
+  height: 460px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.24) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(204, 242, 238, 0.55) 0%, transparent 70%);
   pointer-events: none;
-  animation: floatOrb 11s ease-in-out infinite;
+  animation: floatOrb 12s ease-in-out infinite;
   z-index: 0;
 }
 
@@ -147,14 +147,14 @@
 .page-hero-energy::after {
   content: '';
   position: absolute;
-  bottom: -140px;
-  left: -90px;
-  width: 460px;
-  height: 460px;
+  bottom: -160px;
+  left: -100px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.65) 0%, transparent 70%);
   pointer-events: none;
-  animation: floatOrbReverse 14s ease-in-out infinite;
+  animation: floatOrbReverse 15s ease-in-out infinite;
   z-index: 0;
 }
 
@@ -267,13 +267,13 @@
 /* Floating WhatsApp Gentle Pulse Ring */
 @keyframes waRingPulse {
   0% {
-    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0.52);
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.34), 0 0 0 0 rgba(22, 163, 74, 0.42);
   }
   70% {
-    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 0 0 16px rgba(37, 211, 102, 0);
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.34), 0 0 0 14px rgba(22, 163, 74, 0);
   }
   100% {
-    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0);
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.34), 0 0 0 0 rgba(22, 163, 74, 0);
   }
 }
 
