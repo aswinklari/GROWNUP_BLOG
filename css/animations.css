@@ -1,24 +1,335 @@
 /* ==========================================================================
-   Grown Up Systems — Restrained Scroll & Micro-Animations
-   Progressive enhancement: elements are visible by default and only animate
-   when JS adds `.js-reveal-ready` to <html>.
+   Grown Up Systems — Rich Motion System, Marquee & Micro-Animations
+   Progressive enhancement: elements are visible by default and animate
+   gracefully when JS adds `.js-reveal-ready` to <html>.
+   Respects prefers-reduced-motion everywhere.
    ========================================================================== */
 
+/* Top Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-orange-500) 0%, #fbbf24 45%, var(--color-energy-500) 100%);
+  z-index: 1250;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.45);
+  transition: width 0.08s linear;
+}
+
+/* Directional Scroll Reveals */
 .js-reveal-ready .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+  transform: translateY(24px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
 }
 
-.js-reveal-ready .reveal.is-visible {
+.js-reveal-ready .reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.js-reveal-ready .reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.js-reveal-ready .reveal-scale {
+  opacity: 0;
+  transform: scale(0.94) translateY(14px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+}
+
+.js-reveal-ready .reveal.is-visible,
+.js-reveal-ready .reveal-left.is-visible,
+.js-reveal-ready .reveal-right.is-visible,
+.js-reveal-ready .reveal-scale.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Subtle stagger inside grids */
-.js-reveal-ready .cards-grid > .reveal:nth-child(2) { transition-delay: 0.06s; }
-.js-reveal-ready .cards-grid > .reveal:nth-child(3) { transition-delay: 0.12s; }
-.js-reveal-ready .cards-grid > .reveal:nth-child(4) { transition-delay: 0.18s; }
+/* Smooth Stagger Delays inside Grids & Lists */
+.js-reveal-ready .cards-grid > .reveal:nth-child(2),
+.js-reveal-ready .accreditation-grid > .reveal:nth-child(2),
+.js-reveal-ready .subsidy-grid > .reveal:nth-child(2),
+.js-reveal-ready .process-grid > .reveal:nth-child(2) { transition-delay: 0.08s; }
+
+.js-reveal-ready .cards-grid > .reveal:nth-child(3),
+.js-reveal-ready .accreditation-grid > .reveal:nth-child(3),
+.js-reveal-ready .subsidy-grid > .reveal:nth-child(3),
+.js-reveal-ready .process-grid > .reveal:nth-child(3) { transition-delay: 0.16s; }
+
+.js-reveal-ready .cards-grid > .reveal:nth-child(4),
+.js-reveal-ready .process-grid > .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+.js-reveal-ready .cards-grid > .reveal:nth-child(5) { transition-delay: 0.30s; }
+.js-reveal-ready .cards-grid > .reveal:nth-child(6) { transition-delay: 0.36s; }
+
+/* Hero Entrance Choreography */
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroShowcaseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-section .hero-content > * {
+  animation: heroRise 0.72s var(--ease-out) both;
+}
+
+.hero-section .hero-content > *:nth-child(1) { animation-delay: 0.04s; }
+.hero-section .hero-content > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-section .hero-content > *:nth-child(3) { animation-delay: 0.20s; }
+.hero-section .hero-content > *:nth-child(4) { animation-delay: 0.28s; }
+.hero-section .hero-content > *:nth-child(5) { animation-delay: 0.36s; }
+.hero-section .hero-content > *:nth-child(6) { animation-delay: 0.44s; }
+
+.hero-section .hero-showcase {
+  animation: heroShowcaseIn 0.85s var(--ease-out) 0.18s both;
+}
+
+.page-hero .container > * {
+  animation: heroRise 0.65s var(--ease-out) both;
+}
+
+/* Ambient Hero Light Orbs (Brand Solar Orange + Energy Sky Blue) */
+@keyframes floatOrb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -22px, 0) scale(1.06); }
+}
+
+@keyframes floatOrbReverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-20px, 16px, 0) scale(1.08); }
+}
+
+.hero-section,
+.page-hero-energy {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before,
+.page-hero-energy::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatOrb 11s ease-in-out infinite;
+  z-index: 0;
+}
+
+.hero-section::after,
+.page-hero-energy::after {
+  content: '';
+  position: absolute;
+  bottom: -140px;
+  left: -90px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatOrbReverse 14s ease-in-out infinite;
+  z-index: 0;
+}
+
+.hero-section > .container,
+.page-hero-energy > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Slow Ken Burns drift on active Hero Photo */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.hero-slide-img:not(.is-switching) {
+  animation: kenBurnsSlow 14s ease-in-out infinite;
+}
+
+/* Subtle Floating Animation for Badges / Accents */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+/* Subtle Sun Icon Slow Spin */
+@keyframes sunSpinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spin-sun-slow {
+  animation: sunSpinSlow 18s linear infinite;
+}
+
+/* Infinite Left-Sliding Showcase Marquee */
+@keyframes marqueeSlideLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marqueeSlideLeft 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track.is-paused,
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Shimmer Sheen on Hover for Logo & Primary Cards */
+.logo-showcase-card,
+.subsidy-card,
+.btn-orange,
+.btn-primary,
+.btn-whatsapp {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-showcase-card::after,
+.subsidy-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--ease-out);
+  pointer-events: none;
+}
+
+.logo-showcase-card:hover::after,
+.subsidy-card:hover::after {
+  transform: translateX(120%);
+}
+
+/* Button Sheen Sweep */
+.btn-orange::before,
+.btn-primary::before,
+.btn-whatsapp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-orange:hover::before,
+.btn-primary:hover::before,
+.btn-whatsapp:hover::before {
+  left: 140%;
+}
+
+/* Floating WhatsApp Gentle Pulse Ring */
+@keyframes waRingPulse {
+  0% {
+    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0.52);
+  }
+  70% {
+    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.floating-whatsapp {
+  animation: waRingPulse 2.8s ease-out infinite;
+}
+
+.floating-whatsapp:hover {
+  animation: none;
+}
+
+/* Smooth 3D Tilt Base for Interactive Cards */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.25s ease;
+}
+
+/* Accordion Visual Transition */
+@keyframes accordionImgIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.05) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.accordion-visual-img.is-entering {
+  animation: accordionImgIn 0.55s var(--ease-out) both;
+}
+
+/* Accordion Active Timer Progress */
+@keyframes accordionProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.accordion-item.is-active .accordion-progress-bar {
+  animation: accordionProgress 6s linear both;
+}
+
+.accordion-showcase.is-paused .accordion-item.is-active .accordion-progress-bar {
+  animation-play-state: paused;
+}
+
+/* Subtle Pulse for Logo Header Entrance */
+@keyframes logoEnter {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.brand-logo .logo-img {
+  animation: logoEnter 0.55s var(--ease-out) both;
+}
 
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
@@ -32,8 +343,20 @@
     transition-duration: 0.01ms !important;
   }
 
-  .js-reveal-ready .reveal {
+  .js-reveal-ready .reveal,
+  .js-reveal-ready .reveal-left,
+  .js-reveal-ready .reveal-right,
+  .js-reveal-ready .reveal-scale {
     opacity: 1;
     transform: none;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 }

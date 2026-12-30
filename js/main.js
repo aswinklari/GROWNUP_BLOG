@@ -180,6 +180,8 @@
 
       frameImg.classList.add('is-switching');
       setTimeout(() => {
+        frameImg.classList.remove('img-fallback');
+        delete frameImg.dataset.fallbackApplied;
         frameImg.src = btn.dataset.img;
         frameImg.alt = btn.dataset.alt || btn.dataset.title || '';
         if (titleEl) titleEl.textContent = btn.dataset.title || '';
@@ -248,6 +250,154 @@
     } catch {
       container.innerHTML = '<p class="blog-empty">Guides are temporarily unavailable. Visit our <a href="blog.html">Guides page</a>.</p>';
     }
+  }
+
+  /* ---------- Auto-Sliding Left Showcase Marquee (index.html & energy.html) ---------- */
+  async function loadHomeMarquee() {
+    const tracks = document.querySelectorAll('[data-gallery-marquee]');
+    if (!tracks.length) return;
+
+    try {
+      const res = await fetch('data/gallery.json');
+      if (!res.ok) throw new Error('Failed to load gallery');
+      const allItems = await res.json();
+
+      tracks.forEach((track) => {
+        const filterCat = (track.dataset.marqueeCategory || '').trim().toLowerCase();
+        const items = filterCat
+          ? allItems.filter((item) => {
+              const cat = String(item.category || '').toLowerCase();
+              return filterCat.split(',').some((c) => c.trim() === cat);
+            })
+          : allItems;
+
+        const chosen = items.length >= 4 ? items : allItems;
+        // Duplicate the list once so translate3d(-50%) loops seamlessly with zero jump
+        const markup = [...chosen, ...chosen].map((item, idx) => {
+          const isClone = idx >= chosen.length;
+          const loadMode = idx < 6 ? 'eager' : 'lazy';
+          return `
+            <a href="${escapeHtml(item.link || 'gallery.html')}"
+               class="marquee-card"
+               ${isClone ? 'aria-hidden="true" tabindex="-1"' : `aria-label="View ${escapeHtml(item.title)}"`}>
+              <img src="${escapeHtml(item.image)}" alt="${isClone ? '' : escapeHtml(item.title)}" loading="${loadMode}">
+              <div class="marquee-card-overlay">
+                <span class="marquee-card-cat">${escapeHtml(item.category)}</span>
+                <span class="marquee-card-title">${escapeHtml(item.title)}</span>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        track.innerHTML = markup;
+      });
+
+      document.querySelectorAll('[data-marquee-toggle]').forEach((btn) => {
+        if (btn.dataset.bound === 'true') return;
+        btn.dataset.bound = 'true';
+        const targetId = btn.dataset.marqueeToggle;
+        const track = document.getElementById(targetId);
+        if (!track) return;
+
+        btn.addEventListener('click', () => {
+          const paused = track.classList.toggle('is-paused');
+          btn.setAttribute('aria-pressed', String(paused));
+          btn.innerHTML = paused
+            ? '<i class="fas fa-play"></i> Resume Slide'
+            : '<i class="fas fa-pause"></i> Pause Slide';
+        });
+      });
+    } catch {
+      tracks.forEach((track) => {
+        track.innerHTML = '';
+      });
+    }
+  }
+
+  /* ---------- Interactive Accordion Feature Showcase (image_2.png style) ---------- */
+  function initFeatureAccordion() {
+    const root = document.getElementById('feature-accordion');
+    if (!root) return;
+
+    const items = Array.from(root.querySelectorAll('.accordion-item'));
+    const imgEl = document.getElementById('accordion-visual-img');
+    const floatTitle = document.getElementById('accordion-float-title');
+    const floatSub = document.getElementById('accordion-float-sub');
+    const floatPill = document.getElementById('accordion-float-pill');
+    const floatLink = document.getElementById('accordion-float-link');
+    if (!items.length || !imgEl) return;
+
+    const prefersReduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let activeIdx = 0;
+    let timer = null;
+
+    function activate(idx, restartTimer) {
+      activeIdx = idx;
+      items.forEach((item, i) => {
+        const isCurrent = i === idx;
+        item.classList.toggle('is-active', isCurrent);
+        const trigger = item.querySelector('.accordion-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', String(isCurrent));
+      });
+
+      const active = items[idx];
+      if (!active) return;
+
+      // Restart CSS progress animation smoothly
+      const bar = active.querySelector('.accordion-progress-bar');
+      if (bar) {
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      }
+
+      const newSrc = active.dataset.img;
+      if (newSrc && imgEl.getAttribute('src') !== newSrc) {
+        imgEl.classList.remove('is-entering', 'img-fallback');
+        delete imgEl.dataset.fallbackApplied;
+        void imgEl.offsetWidth;
+        imgEl.src = newSrc;
+        imgEl.alt = active.dataset.alt || active.dataset.title || '';
+        imgEl.classList.add('is-entering');
+      }
+      if (floatTitle) floatTitle.textContent = active.dataset.title || '';
+      if (floatSub) floatSub.textContent = active.dataset.sub || '';
+      if (floatPill) floatPill.textContent = active.dataset.pill || '';
+      if (floatLink && active.dataset.link) {
+        floatLink.href = active.dataset.link;
+      }
+
+      if (restartTimer) startAuto();
+    }
+
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      root.classList.add('is-paused');
+    }
+
+    function startAuto() {
+      if (prefersReduced) return;
+      if (timer) clearInterval(timer);
+      root.classList.remove('is-paused');
+      timer = setInterval(() => {
+        activate((activeIdx + 1) % items.length, false);
+      }, 6000);
+    }
+
+    items.forEach((item, idx) => {
+      const trigger = item.querySelector('.accordion-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', () => activate(idx, true));
+      }
+    });
+
+    root.addEventListener('mouseenter', stopAuto);
+    root.addEventListener('mouseleave', startAuto);
+
+    activate(0, true);
   }
 
   /* ---------- Home Dynamic Gallery Preview ---------- */
@@ -339,6 +489,8 @@
     const recSolar = document.getElementById('calc-rec-solar');
     const recInverter = document.getElementById('calc-rec-inverter');
     const recNote = document.getElementById('calc-rec-note');
+    const recSubsidy = document.getElementById('calc-rec-subsidy');
+    const recSubsidyLabel = document.getElementById('calc-rec-subsidy-label');
     const waLink = document.getElementById('calc-wa-link');
 
     function updateRecommendation() {
@@ -355,7 +507,8 @@
       if (billValue) billValue.textContent = billLabel;
 
       let kw = 2;
-      if (bill <= 2000) kw = 2;
+      if (bill <= 1400) kw = 1;
+      else if (bill <= 2400) kw = 2;
       else if (bill <= 3800) kw = 3;
       else if (bill <= 6500) kw = 5;
       else if (bill <= 9500) kw = 7.5;
@@ -365,6 +518,8 @@
         if (recTitle) recTitle.textContent = 'Dealer Supply & Bulk Stock';
         if (recSolar) recSolar.textContent = 'Panels + Inverters';
         if (recInverter) recInverter.textContent = 'ACDB / DCDB / Pipes';
+        if (recSubsidyLabel) recSubsidyLabel.textContent = 'PM Surya Ghar DCR Stock';
+        if (recSubsidy) recSubsidy.textContent = 'Available';
         if (recNote) recNote.textContent = 'Get wholesale stock availability on Luminous solar systems, inverters, batteries, and complete mounting fittings with dispatch across Kerala.';
         const msg = `Hello Grown Up Energy, I am a dealer/installer enquiring about bulk Luminous solar panels, inverters, batteries, and installation fittings.`;
         if (waLink) {
@@ -386,14 +541,33 @@
         ? 'Net Metered'
         : (va >= 2000 ? `${(va / 1000).toFixed(1)} kVA+` : `${va} VA`);
 
+      let subsidyText = 'Residential Only';
+      let subsidyLabel = 'PM Surya Ghar Subsidy';
+      if (property === 'Home') {
+        if (systemType === 'Inverter + Tubular Battery') {
+          subsidyLabel = 'Add Solar Later (PM Surya Ghar)';
+          subsidyText = '₹30k–₹78k';
+        } else {
+          subsidyLabel = 'Indicative PM Surya Ghar Subsidy';
+          if (kw === 1) subsidyText = '₹30,000';
+          else if (kw === 2) subsidyText = '₹60,000';
+          else subsidyText = '₹78,000 (Max)';
+        }
+      } else {
+        subsidyLabel = 'PM Surya Ghar Scheme';
+        subsidyText = 'Domestic Homes Only';
+      }
+
       if (recTitle) recTitle.textContent = systemType;
-      if (recSolar) recSolar.textContent = systemType === 'Inverter + Tubular Battery' ? 'Optional Later' : `${kw} kW – ${kw + 1} kW`;
+      if (recSolar) recSolar.textContent = systemType === 'Inverter + Tubular Battery' ? 'Optional Later' : (kw === 1 ? '1 kW – 2 kW' : `${kw} kW – ${kw + 1} kW`);
       if (recInverter) recInverter.textContent = vaText;
+      if (recSubsidyLabel) recSubsidyLabel.textContent = subsidyLabel;
+      if (recSubsidy) recSubsidy.textContent = subsidyText;
       if (recNote) {
         recNote.textContent = systemType === 'On-Grid Solar System'
-          ? 'Best for cutting monthly KSEB bills where grid power is steady. Includes panels, inverter, ACDB/DCDB, GI/GP pipes & net meter.'
+          ? 'Best for cutting monthly KSEB bills where grid power is steady. Includes panels, inverter, ACDB/DCDB, GI/GP pipes & net meter — eligible for PM Surya Ghar DBT subsidy for homes.'
           : systemType === 'Hybrid Solar System'
-            ? 'Generates daytime solar savings and keeps backup power running through evening or monsoon outages.'
+            ? 'Generates daytime solar savings and keeps backup power running through evening or monsoon outages. Ask us about DCR compliance & subsidy eligibility.'
             : 'Simple, reliable Luminous backup for essential loads. Ready to upgrade with solar panels anytime.';
       }
 
@@ -404,8 +578,9 @@
         `Power cuts: ${powerCuts}`,
         `Essential loads: ${loadNames.join(', ') || 'Basic essentials'}`,
         `Suggested direction: ${systemType} (${systemType === 'Inverter + Tubular Battery' ? vaText : `${kw} kW`}).`,
-        `Please share the best genuine Luminous option for my site.`
-      ].join('\n');
+        property === 'Home' ? `PM Surya Ghar subsidy note: ${subsidyText}.` : '',
+        `Please share the best genuine Luminous / MNRE-registered option for my site.`
+      ].filter(Boolean).join('\n');
 
       if (waLink) {
         waLink.href = `https://wa.me/919846302700?text=${encodeURIComponent(summaryMsg)}`;
@@ -464,6 +639,8 @@
   function initPageFeatures() {
     initHeaderFooterUI();
     initHeroShowcase();
+    loadHomeMarquee();
+    initFeatureAccordion();
     loadHomeGuides();
     loadHomeGallery();
     loadTestimonials();

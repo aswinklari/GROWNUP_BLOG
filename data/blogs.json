@@ -1,5 +1,54 @@
 [
   {
+    "slug": "pm-surya-ghar-muft-bijli-yojana-kerala-guide",
+    "title": "PM Surya Ghar: Muft Bijli Yojana Guide for Kerala Homeowners (Subsidy & Steps)",
+    "category": "PM Surya Ghar",
+    "date": "2026-12-29",
+    "readTime": "4 min read",
+    "image": "images/energy/installed-plant.jpg",
+    "excerpt": "How eligible Kerala households claim ₹30,000, ₹60,000, or ₹78,000 central rooftop solar subsidy through an MNRE Registered Vendor under PM Surya Ghar.",
+    "content": [
+      {
+        "type": "p",
+        "text": "Under the Government of India's PM Surya Ghar: Muft Bijli Yojana, residential households can reduce monthly KSEB electricity bills while receiving a direct central subsidy (DBT) into their bank account after plant commissioning."
+      },
+      {
+        "type": "h2",
+        "text": "Central Subsidy Slabs for Homes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "1 kW Rooftop Solar System: ₹30,000 flat central subsidy",
+          "2 kW Rooftop Solar System: ₹60,000 flat central subsidy",
+          "3 kW and Above: ₹78,000 capped maximum central subsidy for individual homes",
+          "A properly sited 3 kW plant generates roughly 300+ units per month"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Why Choose an MNRE Registered Vendor?"
+      },
+      {
+        "type": "p",
+        "text": "To qualify for PM Surya Ghar subsidy claims, the solar installation must be executed through an MNRE Registered / DISCOM-empanelled vendor using compliant Made-in-India DCR solar modules listed under ALMM guidelines."
+      },
+      {
+        "type": "h2",
+        "text": "4 Simple Steps to Apply"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "1. Register online at pmsuryaghar.gov.in using your Kerala state, KSEB consumer number, and mobile number",
+          "2. Submit the rooftop solar application and wait for feasibility approval",
+          "3. Complete compliant installation with Grown Up Energy — MNRE Registered Vendor in Kottakkal",
+          "4. After KSEB net meter inspection and commissioning report, submit bank details on the portal for Direct Benefit Transfer (DBT)"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "on-grid-hybrid-solar-guide-kerala",
     "title": "On-Grid vs. Hybrid Solar: Which One Fits Your Home in Kerala?",
     "category": "Solar",
