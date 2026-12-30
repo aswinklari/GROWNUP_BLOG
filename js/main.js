@@ -628,6 +628,87 @@
     updateRecommendation();
   }
 
+  /* ---------- Achievements Tabs & Installed Sites Loader (achievements.html) ---------- */
+  function initAchievementsTabs() {
+    const root = document.getElementById('achievements-tabs');
+    if (!root) return;
+
+    const buttons = Array.from(root.querySelectorAll('[data-achieve-tab]'));
+    const panels = Array.from(root.querySelectorAll('.achieve-tab-panel'));
+    if (!buttons.length || !panels.length) return;
+
+    function activate(tabKey, updateHash) {
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.achieveTab === tabKey;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        const isActive = panel.id === `tab-${tabKey}`;
+        panel.classList.toggle('is-active', isActive);
+        // Re-trigger horizontal funnel bar grow animation when revisiting Overview
+        if (isActive) {
+          panel.querySelectorAll('.funnel-bar').forEach((bar) => {
+            bar.style.animation = 'none';
+            void bar.offsetWidth;
+            bar.style.animation = '';
+          });
+        }
+      });
+
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', `#${tabKey}`);
+      }
+    }
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(btn.dataset.achieveTab, true));
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = idx;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % buttons.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + buttons.length) % buttons.length;
+        else return;
+        e.preventDefault();
+        buttons[nextIdx].focus();
+        activate(buttons[nextIdx].dataset.achieveTab, true);
+      });
+    });
+
+    const hashKey = (window.location.hash || '').replace('#', '').trim();
+    const validHash = buttons.some((btn) => btn.dataset.achieveTab === hashKey);
+    activate(validHash ? hashKey : buttons[0].dataset.achieveTab, false);
+  }
+
+  async function loadAchieveSolarGallery() {
+    const container = document.getElementById('achieve-solar-gallery');
+    if (!container) return;
+
+    try {
+      const res = await fetch('data/gallery.json');
+      if (!res.ok) throw new Error('Failed to load gallery');
+      const items = (await res.json()).filter((item) => {
+        const cat = String(item.category || '').toLowerCase();
+        return cat === 'solar' || cat === 'power' || cat === 'warehouse';
+      });
+
+      container.innerHTML = items.map((item) => `
+        <article class="gallery-card">
+          <a href="gallery.html" class="gallery-card__button" aria-label="View ${escapeHtml(item.title)} in Gallery">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+            <div class="gallery-card__overlay">
+              <span class="gallery-card__category">${escapeHtml(item.category)}</span>
+              <h3 class="gallery-card__title">${escapeHtml(item.title)}</h3>
+              <span class="gallery-card__view">Explore Gallery →</span>
+            </div>
+          </a>
+        </article>
+      `).join('');
+    } catch {
+      container.innerHTML = '<p class="placeholder-note">Photos are available in our <a href="gallery.html">Gallery page</a>.</p>';
+    }
+  }
+
   function initHeaderFooterUI() {
     highlightActiveNavLink();
     initMobileNav();
@@ -641,6 +722,8 @@
     initHeroShowcase();
     loadHomeMarquee();
     initFeatureAccordion();
+    initAchievementsTabs();
+    loadAchieveSolarGallery();
     loadHomeGuides();
     loadHomeGallery();
     loadTestimonials();
