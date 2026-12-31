@@ -93,7 +93,9 @@
     grid-row: auto;
   }
 
-  .split-cards {
+  .split-cards,
+  .distributor-grid,
+  .home-quick-row {
     grid-template-columns: 1fr;
   }
 }
@@ -296,5 +298,32 @@
 
   .suryaghar-logos-pair {
     justify-content: center;
+  }
+
+  .dist-card {
+    grid-template-columns: 1fr;
+  }
+
+  .dist-card-media {
+    min-height: 240px;
+    height: 240px;
+  }
+
+  .dist-card-body {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .home-logo-divider {
+    display: none;
+  }
+
+  .home-logo-ribbon {
+    gap: 1.25rem;
+    padding: 1.35rem 1.25rem;
+  }
+
+  .home-quick-card {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
