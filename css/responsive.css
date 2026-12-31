@@ -84,6 +84,15 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .footer-col-brand {
+    grid-row: auto;
+  }
+
+  .footer-social-area {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
   .split-cards {
     grid-template-columns: 1fr;
   }
@@ -266,6 +275,23 @@
 
   .footer-logo {
     height: 98px;
+  }
+
+  .footer-social-area {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .footer-social-links {
+    gap: 1rem;
+  }
+
+  .footer-social-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 1.7rem;
+    border-radius: 14px;
   }
 
   .suryaghar-logos-pair {
