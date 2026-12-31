@@ -1,5 +1,33 @@
 [
   {
+    "image": "images/gallery/plant-chelavoor-bank.jpg",
+    "title": "Chelavoor Bank Commercial Solar Plant",
+    "category": "Solar",
+    "caption": "Twin-row elevated rooftop solar array commissioned at Chelavoor Bank, Kerala.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/plant-kalloormana-klari.jpg",
+    "title": "Kalloormana, Perumanna Klari Solar",
+    "category": "Solar",
+    "caption": "GPS-verified residential solar installation at Kalloormana, Perumanna Klari, Malappuram 676501.",
+    "link": "best-solar-company-kerala.html#installed-plants"
+  },
+  {
+    "image": "images/gallery/installed-home-malabar.jpg",
+    "title": "Contemporary Malabar Home Solar",
+    "category": "Solar",
+    "caption": "Tilted rooftop solar array cleanly integrated onto a modern white Kerala home.",
+    "link": "energy.html"
+  },
+  {
+    "image": "images/gallery/solar-inspection-service.jpg",
+    "title": "On-Site Inspection & Solar Service",
+    "category": "Solar",
+    "caption": "Hands-on quality inspection, panel check, and local customer support by our team.",
+    "link": "energy.html#solar-service"
+  },
+  {
     "image": "images/gallery/rooftop-solar-array.jpg",
     "title": "Rooftop Solar Panel Installation",
     "category": "Solar",

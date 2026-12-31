@@ -666,6 +666,16 @@
   transition: transform 0.45s var(--ease-out);
 }
 
+.gallery-card__button img[src*="plant-kalloormana-klari"],
+.marquee-card img[src*="plant-kalloormana-klari"] {
+  object-position: center 65%;
+}
+
+.gallery-card__button img[src*="plant-chelavoor-bank"],
+.marquee-card img[src*="plant-chelavoor-bank"] {
+  object-position: center 68%;
+}
+
 .gallery-card__overlay {
   position: absolute;
   inset: 0;
